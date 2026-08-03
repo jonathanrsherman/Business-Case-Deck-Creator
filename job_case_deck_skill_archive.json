@@ -1,0 +1,249 @@
+{
+  "archive_meta": {
+    "title": "Job Application Case Deck Skill — Build & Iteration Log",
+    "created": "2026-07-20",
+    "thread_type": "Skill Creation + Reference Deck Analysis",
+    "status": "Complete — v2 skill packaged and ready to install",
+    "output_file": "job-application-case-deck.skill"
+  },
+
+  "context": {
+    "who": "Jonathan Sherman — NYC-based young professional, Digital Success Partner at WEF, CEO of Return Records",
+    "objective": "Build a reusable Claude skill that ingests a company + problem + solution and outputs a polished, company-branded PPTX interview case deck",
+    "use_case": "Active job search in AI enablement, change management, and GTM roles requiring take-home case presentations",
+    "environment": "Claude.ai Projects (Job Search Copilot project); skill installed globally via Settings → Customize → Skills"
+  },
+
+  "skill_v1": {
+    "version": "v1",
+    "trigger": "Built from scratch — no reference deck provided",
+    "slide_count": 8,
+    "layout": "LAYOUT_16x9",
+    "structure": [
+      "Cover",
+      "Executive Summary",
+      "Problem Statement",
+      "Solution Framework",
+      "Implementation Roadmap",
+      "Stakeholder & Change Management",
+      "Success Metrics",
+      "Closing"
+    ],
+    "design_notes": "Generic branded template — colors/font/logo researched via web search per company",
+    "limitations": [
+      "No reference deck as design standard",
+      "8-slide structure may pad unnecessarily",
+      "LAYOUT_16x9 not validated against real case decks",
+      "No financial model slide spec",
+      "No numbered risk layout spec"
+    ]
+  },
+
+  "reference_deck_analysis": {
+    "file": "Capital_One_Bank_Product_Case_Interview.pptx",
+    "case_topic": "Capital One x Digital Streaming Provider (DSP) Partnership",
+    "date_on_deck": "March 24, 2025",
+    "slide_count": 6,
+    "layout": "LAYOUT_WIDE",
+    "dimensions_emu": "18288000 x 10287000",
+    "dimensions_inches": "13.33 x 7.5",
+
+    "design_tokens": {
+      "PRIMARY_COLOR": "002E51",
+      "SECONDARY_COLOR": "013E5B",
+      "ACCENT_COLOR": "CD2427",
+      "LIGHT_BG": "EFEEEE",
+      "BODY_TEXT_COLOR": "595959",
+      "WHITE": "FFFFFF",
+      "BLACK": "000000",
+      "FONT_HEADER": "Helvetica Bold",
+      "FONT_BODY": "Helvetica",
+      "FONT_FALLBACK_HEADER": "Arial Bold",
+      "FONT_FALLBACK_BODY": "Arial"
+    },
+
+    "media_files": {
+      "image1.png": "White-on-transparent logo (cover use)",
+      "image2.png": "Capital One full-color logo (close slide use)",
+      "image3.png": "Supporting graphic",
+      "image4.svg": "SVG asset",
+      "image5.jpeg": "Card background photo (slide 5)",
+      "image6.jpeg": "Card background photo (slide 5)",
+      "image7.jpeg": "Card background photo (slide 5)"
+    },
+
+    "slides": [
+      {
+        "slide": 1,
+        "title": "Cover",
+        "layout_pattern": "Split — left ~47% dark (PRIMARY_COLOR), right ~53% white",
+        "elements": [
+          "Left panel: PRIMARY_COLOR fill, white logo centered vertically",
+          "Right panel: white background, date top (BODY_TEXT_COLOR, 11pt), bold title (PRIMARY_COLOR, 36-40pt Helvetica Bold), subtitle (BODY_TEXT_COLOR, 14-16pt)"
+        ]
+      },
+      {
+        "slide": 2,
+        "title": "Strategic Opportunity",
+        "layout_pattern": "Light sidebar strip + 5-row icon grid",
+        "elements": [
+          "0.2\" wide LIGHT_BG sidebar strip on left edge",
+          "Slide title: BLACK, Helvetica, 28pt bold",
+          "Subtitle: one-line insight, BODY_TEXT_COLOR, 11pt",
+          "5 rows: ACCENT_COLOR checkmark icon + SECONDARY_COLOR bold header + BODY_TEXT_COLOR 10-11pt description",
+          "Top-right: small logo watermark + slide label"
+        ],
+        "content_covered": ["Market Capture", "Data Sharing", "Advertising Reach", "Market Sensing", "Digital IP Investment"]
+      },
+      {
+        "slide": 3,
+        "title": "Key Risks & Mitigation Strategies",
+        "layout_pattern": "Light sidebar strip + 4 numbered two-column risk rows",
+        "elements": [
+          "0.2\" wide LIGHT_BG sidebar strip",
+          "Slide title + italic subtitle",
+          "4 rows: LEFT = ACCENT_COLOR number badge + BLACK bold risk label; RIGHT = BODY_TEXT_COLOR mitigation text",
+          "Thin LIGHT_BG divider lines between rows"
+        ],
+        "content_covered": ["Anti-Trust / Market Saturation", "Trend Shifts", "Consumer Data Protection (CCPA/GDPR)", "Adoption Cost vs. Capture Rate"]
+      },
+      {
+        "slide": 4,
+        "title": "Financial Model & ROI Snapshot",
+        "layout_pattern": "White background — data table left + key findings right",
+        "elements": [
+          "Full-width data table: PRIMARY_COLOR header row (white text), alternating data rows, bold totals row",
+          "Table columns: Segment | Population | Merchant Spend Before/After | Card Spend Before/After | Revenue | Cost | Net Profit",
+          "Assumptions block below table: BODY_TEXT_COLOR, 9pt",
+          "Key Findings column (right): PRIMARY_COLOR header, 4 bullets, large ACCENT_COLOR stat callout (ROI figure)"
+        ],
+        "key_figures": {
+          "ROI": "3,100% over 1 year",
+          "total_revenue": "$111.6M",
+          "total_cost": "$3.6M",
+          "net_profit": "$108M",
+          "segments": ["65+ (100K customers)", "30-65 (50K customers)", "18-30 (50K customers)"]
+        }
+      },
+      {
+        "slide": 5,
+        "title": "Revenue Opportunities & Considerations",
+        "layout_pattern": "Left sidebar + 3 equal-width photo/icon cards with numbered labels",
+        "elements": [
+          "0.2\" LIGHT_BG sidebar strip",
+          "Slide title + subtitle",
+          "3 cards (equal width ~3.8\", JPEG background images): 01/02/03 ACCENT_COLOR label, bold card title, 3-4 line description"
+        ],
+        "content_covered": ["Platform Advertising", "Event Ticketing", "Royalty Payments"]
+      },
+      {
+        "slide": 6,
+        "title": "Close",
+        "layout_pattern": "Dark full-bleed background, centered logo only",
+        "elements": [
+          "Full slide PRIMARY_COLOR fill",
+          "Capital One logo centered (color version, sized ~4\" wide)"
+        ]
+      }
+    ],
+
+    "structural_principles": [
+      "6 focused slides — lean and dense beats padded slide count",
+      "Every content slide has a 0.2\" LIGHT_BG left sidebar strip for visual consistency",
+      "Cover and close are mirror-bookends — both dark PRIMARY_COLOR",
+      "Financial rigor lives in one dedicated slide with a full segment model",
+      "Risk slide uses numbered badges in ACCENT_COLOR — not bullets",
+      "Opportunity cards use photo backgrounds or LIGHT_BG fallback with 01/02/03 numbering"
+    ]
+  },
+
+  "skill_v2": {
+    "version": "v2",
+    "trigger": "Capital One deck analyzed and used as design model",
+    "slide_count": 6,
+    "layout": "LAYOUT_WIDE (13.33\" x 7.5\")",
+    "structure": [
+      "Cover — split dark/white panel",
+      "Strategic Opportunity — 5-row icon grid",
+      "Key Risks & Mitigation — 4 numbered rows",
+      "Financial Model & ROI — data table + key findings",
+      "Revenue Opportunities — 3-card layout",
+      "Close — dark full-bleed logo"
+    ],
+    "key_upgrades_from_v1": [
+      "Switched LAYOUT_16x9 → LAYOUT_WIDE to match real case deck dimensions",
+      "Reduced from 8 generic slides to 6 purposeful slides matching Capital One model",
+      "Added slide-by-slide pixel-level design spec (positions, sizes, colors)",
+      "Added left sidebar strip as global structural element",
+      "Added financial table spec with exact column structure",
+      "Added numbered risk badge layout spec",
+      "Added 3-card opportunity layout spec",
+      "Anchored all color tokens to extracted XML values (not guessed)",
+      "Added Capital One design token reference table in skill footer",
+      "Font confirmed as Helvetica Bold / Helvetica (not assumed)"
+    ],
+    "phases": [
+      "Phase 1: Brand Research (web search for colors, font, logo)",
+      "Phase 2: Case Structure (map problem to 6-slide narrative)",
+      "Phase 3: Slide-by-Slide Design Spec",
+      "Phase 4: Build PPTX (pptxgenjs + react-icons + sharp)",
+      "Phase 5: QA (soffice PDF → pdftoppm → visual inspection)"
+    ],
+    "install_location": "Claude Settings → Customize → Skills (global install)",
+    "output_path": "/mnt/user-data/outputs/[Company]_Case_Deck_[YYYY-MM-DD].pptx",
+    "skill_file": "job-application-case-deck.skill"
+  },
+
+  "toolchain": {
+    "pptx_generation": "pptxgenjs (npm install -g pptxgenjs)",
+    "icons": "react-icons + react + react-dom + sharp (iconToBase64Png pattern)",
+    "qa_conversion": "python scripts/office/soffice.py --headless --convert-to pdf",
+    "qa_rasterize": "pdftoppm -jpeg -r 150 output.pdf slide",
+    "deck_inspection": "extract-text [file.pptx] | python scripts/office/unpack.py",
+    "thumbnail_grid": "python scripts/thumbnail.py [file.pptx]"
+  },
+
+  "code_rules": [
+    "NEVER use # with hex colors in pptxgenjs — use 'CD2427' not '#CD2427'",
+    "NEVER share option objects between addShape/addText calls — always use factory functions",
+    "NEVER use unicode bullets (•) — use bullet: true instead",
+    "Use breakLine: true between array text items",
+    "Set margin: 0 on text boxes when aligning with shapes",
+    "Shadow offset must be non-negative — use angle: 270 for upward shadows",
+    "Each presentation needs a fresh pptxgen() instance"
+  ],
+
+  "brand_research_template": {
+    "PRIMARY_COLOR": "dark navy or brand color hex, no #",
+    "SECONDARY_COLOR": "medium brand tone hex, no #",
+    "ACCENT_COLOR": "highlight/CTA color hex, no #",
+    "LIGHT_BG": "light sidebar/panel color hex, no #",
+    "BODY_TEXT_COLOR": "muted body text hex, no #",
+    "FONT_FACE": "header font name",
+    "LOGO_URL": "direct URL to PNG or SVG"
+  },
+
+  "qa_checklist": [
+    "Cover split is visually clean — no color bleed between panels",
+    "Left sidebar strip is consistent across all content slides",
+    "No text overflow — especially financial table (slide 4)",
+    "Logo renders on cover and close slides",
+    "Numbered badges (slide 3) are crisp and legible",
+    "Card layout (slide 5) evenly spaced with no overlap",
+    "Slide numbers present on all content slides",
+    "No leftover placeholder text"
+  ],
+
+  "sessions": [
+    {
+      "session": 1,
+      "summary": "Defined skill concept; built v1 SKILL.md with 8-slide structure; packaged as .skill file",
+      "outputs": ["job-application-case-deck.skill (v1)"]
+    },
+    {
+      "session": 2,
+      "summary": "Uploaded Capital_One_Bank_Product_Case_Interview.pptx; extracted text, thumbnails, XML, colors, fonts, layout, media; updated skill to v2 using the deck as the design model",
+      "outputs": ["job-application-case-deck.skill (v2)", "job_case_deck_skill_archive.json"]
+    }
+  ]
+}
