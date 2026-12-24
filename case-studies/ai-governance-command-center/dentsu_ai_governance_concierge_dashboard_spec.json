@@ -1,0 +1,984 @@
+{
+  "project": {
+    "name": "Dentsu AI Governance Concierge Command Center",
+    "version": "1.0",
+    "purpose": "Synthetic business intelligence specification for an AI Governance-as-a-Service operating model.",
+    "executive_deliverables": [
+      {
+        "id": "D1",
+        "name": "Service Model",
+        "objective": "Stand up a measurable AI Governance Concierge service that takes business requests from intake through deployment, adoption, and ongoing monitoring."
+      },
+      {
+        "id": "D2",
+        "name": "Integration Model",
+        "objective": "Integrate requirements, development, DevOps, Legal, Privacy, Security, IT infrastructure, Procurement, change management, user adoption, and client phasing into one operating workflow."
+      },
+      {
+        "id": "D3",
+        "name": "Roadmap",
+        "objective": "Provide a phased roadmap for launching, stabilizing, scaling, and productizing the service across internal business units and external client teams."
+      }
+    ]
+  },
+  "operating_model": {
+    "service_flow": [
+      "Request Intake",
+      "Business Discovery",
+      "Existing Tool Check",
+      "Risk Triage",
+      "Prototype / Proof of Value",
+      "Cross-Functional Governance Review",
+      "Decision",
+      "Implementation Planning",
+      "Deployment",
+      "Change Management and Training",
+      "Adoption Monitoring",
+      "ROI / Business Value Review",
+      "Scale, Reuse, or Retire"
+    ],
+    "decision_paths": {
+      "existing_approved_tool_available": "Route to prototype and adoption pathway.",
+      "no_approved_tool_available_low_or_medium_risk": "Run accelerated governance review and proof of value.",
+      "no_approved_tool_available_high_risk": "Run full Legal, Privacy, Security, Architecture, Procurement, and business-value review.",
+      "risk_not_mitigable": "Reject or identify approved alternative.",
+      "successful_prototype": "Move to implementation and scaled deployment."
+    },
+    "service_tiers": [
+      {
+        "tier": "Tier 1",
+        "name": "Advisory",
+        "description": "Discovery, approved-tool guidance, basic risk triage, and recommended next steps.",
+        "target_sla_business_days": 3
+      },
+      {
+        "tier": "Tier 2",
+        "name": "Prototype",
+        "description": "Requirements definition, controlled prototype, business-value validation, and preliminary controls.",
+        "target_sla_business_days": 10
+      },
+      {
+        "tier": "Tier 3",
+        "name": "Governance and Deployment",
+        "description": "Full cross-functional assessment, engineering integration, controls, rollout, change management, and monitoring.",
+        "target_sla_business_days": 30
+      }
+    ]
+  },
+  "data_model": {
+    "primary_table": "ai_governance_requests",
+    "grain": "One row per AI governance request or use case.",
+    "fields": [
+      {
+        "name": "request_id",
+        "type": "string",
+        "example": "AGR-2026-001"
+      },
+      {
+        "name": "request_date",
+        "type": "date",
+        "example": "2026-10-01"
+      },
+      {
+        "name": "business_unit",
+        "type": "categorical",
+        "example": "Creative"
+      },
+      {
+        "name": "region",
+        "type": "categorical",
+        "example": "Americas"
+      },
+      {
+        "name": "client_or_internal",
+        "type": "categorical",
+        "allowed_values": [
+          "Internal",
+          "Client-Facing"
+        ]
+      },
+      {
+        "name": "client_name_synthetic",
+        "type": "string",
+        "example": "Northstar Retail"
+      },
+      {
+        "name": "requestor_role",
+        "type": "string",
+        "example": "SVP, Creative Technology"
+      },
+      {
+        "name": "use_case_name",
+        "type": "string",
+        "example": "Generative Campaign Concepting"
+      },
+      {
+        "name": "use_case_category",
+        "type": "categorical",
+        "allowed_values": [
+          "Creative",
+          "Media",
+          "Analytics",
+          "Productivity",
+          "Customer Experience",
+          "Software Development",
+          "Research",
+          "Operations"
+        ]
+      },
+      {
+        "name": "business_problem",
+        "type": "text"
+      },
+      {
+        "name": "requested_tool",
+        "type": "string",
+        "example": "SyntheticGen Studio"
+      },
+      {
+        "name": "approved_alternative_exists",
+        "type": "boolean"
+      },
+      {
+        "name": "approved_alternative_tool",
+        "type": "string_or_null"
+      },
+      {
+        "name": "service_tier",
+        "type": "categorical",
+        "allowed_values": [
+          "Tier 1",
+          "Tier 2",
+          "Tier 3"
+        ]
+      },
+      {
+        "name": "current_stage",
+        "type": "categorical",
+        "allowed_values": [
+          "Request Intake",
+          "Business Discovery",
+          "Existing Tool Check",
+          "Risk Triage",
+          "Prototype / Proof of Value",
+          "Cross-Functional Governance Review",
+          "Decision",
+          "Implementation Planning",
+          "Deployment",
+          "Change Management and Training",
+          "Adoption Monitoring",
+          "ROI / Business Value Review",
+          "Closed"
+        ]
+      },
+      {
+        "name": "status",
+        "type": "categorical",
+        "allowed_values": [
+          "New",
+          "In Progress",
+          "Blocked",
+          "Approved",
+          "Conditionally Approved",
+          "Rejected",
+          "Implemented",
+          "Closed"
+        ]
+      },
+      {
+        "name": "priority",
+        "type": "categorical",
+        "allowed_values": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      },
+      {
+        "name": "overall_risk_tier",
+        "type": "categorical",
+        "allowed_values": [
+          "Low",
+          "Moderate",
+          "High",
+          "Critical"
+        ]
+      },
+      {
+        "name": "data_classification",
+        "type": "categorical",
+        "allowed_values": [
+          "Public",
+          "Internal",
+          "Confidential",
+          "Restricted",
+          "Client Confidential",
+          "PII"
+        ]
+      },
+      {
+        "name": "legal_risk_score",
+        "type": "integer_1_to_5"
+      },
+      {
+        "name": "privacy_risk_score",
+        "type": "integer_1_to_5"
+      },
+      {
+        "name": "security_risk_score",
+        "type": "integer_1_to_5"
+      },
+      {
+        "name": "ip_risk_score",
+        "type": "integer_1_to_5"
+      },
+      {
+        "name": "architecture_complexity_score",
+        "type": "integer_1_to_5"
+      },
+      {
+        "name": "regulatory_risk_score",
+        "type": "integer_1_to_5"
+      },
+      {
+        "name": "vendor_risk_score",
+        "type": "integer_1_to_5"
+      },
+      {
+        "name": "business_value_score",
+        "type": "integer_1_to_5"
+      },
+      {
+        "name": "strategic_alignment_score",
+        "type": "integer_1_to_5"
+      },
+      {
+        "name": "estimated_annual_value_usd",
+        "type": "number"
+      },
+      {
+        "name": "estimated_implementation_cost_usd",
+        "type": "number"
+      },
+      {
+        "name": "estimated_roi_percent",
+        "type": "number"
+      },
+      {
+        "name": "prototype_required",
+        "type": "boolean"
+      },
+      {
+        "name": "prototype_status",
+        "type": "categorical",
+        "allowed_values": [
+          "Not Required",
+          "Not Started",
+          "In Build",
+          "Testing",
+          "Passed",
+          "Failed"
+        ]
+      },
+      {
+        "name": "prototype_success_score",
+        "type": "number_0_to_100"
+      },
+      {
+        "name": "requirements_owner",
+        "type": "string"
+      },
+      {
+        "name": "engineering_owner",
+        "type": "string"
+      },
+      {
+        "name": "governance_owner",
+        "type": "string"
+      },
+      {
+        "name": "change_management_owner",
+        "type": "string"
+      },
+      {
+        "name": "executive_sponsor",
+        "type": "string"
+      },
+      {
+        "name": "legal_review",
+        "type": "categorical",
+        "allowed_values": [
+          "Not Required",
+          "Pending",
+          "Approved",
+          "Approved with Conditions",
+          "Rejected"
+        ]
+      },
+      {
+        "name": "privacy_review",
+        "type": "categorical",
+        "allowed_values": [
+          "Not Required",
+          "Pending",
+          "Approved",
+          "Approved with Conditions",
+          "Rejected"
+        ]
+      },
+      {
+        "name": "security_review",
+        "type": "categorical",
+        "allowed_values": [
+          "Not Required",
+          "Pending",
+          "Approved",
+          "Approved with Conditions",
+          "Rejected"
+        ]
+      },
+      {
+        "name": "architecture_review",
+        "type": "categorical",
+        "allowed_values": [
+          "Not Required",
+          "Pending",
+          "Approved",
+          "Approved with Conditions",
+          "Rejected"
+        ]
+      },
+      {
+        "name": "procurement_review",
+        "type": "categorical",
+        "allowed_values": [
+          "Not Required",
+          "Pending",
+          "Approved",
+          "Approved with Conditions",
+          "Rejected"
+        ]
+      },
+      {
+        "name": "primary_blocker",
+        "type": "categorical",
+        "allowed_values": [
+          "None",
+          "Legal",
+          "Privacy",
+          "Security",
+          "Architecture",
+          "Procurement",
+          "Budget",
+          "Requirements",
+          "Vendor",
+          "Data",
+          "Change Management",
+          "Business Sponsor"
+        ]
+      },
+      {
+        "name": "blocker_age_days",
+        "type": "integer"
+      },
+      {
+        "name": "sla_target_days",
+        "type": "integer"
+      },
+      {
+        "name": "days_open",
+        "type": "integer"
+      },
+      {
+        "name": "sla_status",
+        "type": "categorical",
+        "allowed_values": [
+          "On Track",
+          "At Risk",
+          "Breached"
+        ]
+      },
+      {
+        "name": "governance_decision",
+        "type": "categorical",
+        "allowed_values": [
+          "Pending",
+          "Approved",
+          "Conditionally Approved",
+          "Rejected",
+          "Use Existing Tool"
+        ]
+      },
+      {
+        "name": "decision_date",
+        "type": "date_or_null"
+      },
+      {
+        "name": "implementation_phase",
+        "type": "categorical",
+        "allowed_values": [
+          "Discovery",
+          "Pilot",
+          "Limited Rollout",
+          "Scaled Rollout",
+          "Production",
+          "Retired"
+        ]
+      },
+      {
+        "name": "planned_users",
+        "type": "integer"
+      },
+      {
+        "name": "active_users_30d",
+        "type": "integer"
+      },
+      {
+        "name": "adoption_rate_percent",
+        "type": "number"
+      },
+      {
+        "name": "training_completion_percent",
+        "type": "number"
+      },
+      {
+        "name": "user_satisfaction_score",
+        "type": "number_1_to_5"
+      },
+      {
+        "name": "hours_saved_per_month",
+        "type": "number"
+      },
+      {
+        "name": "measured_value_usd",
+        "type": "number"
+      },
+      {
+        "name": "client_phase",
+        "type": "categorical",
+        "allowed_values": [
+          "Internal Only",
+          "Client Discovery",
+          "Client Pilot",
+          "Client Production",
+          "Reusable Client Offering"
+        ]
+      },
+      {
+        "name": "reusability_score",
+        "type": "integer_1_to_5"
+      },
+      {
+        "name": "knowledge_asset_created",
+        "type": "boolean"
+      },
+      {
+        "name": "recommended_next_action",
+        "type": "text"
+      }
+    ],
+    "supporting_tables": [
+      {
+        "name": "governance_stage_events",
+        "grain": "One row per request-stage transition.",
+        "purpose": "Cycle-time, bottleneck, SLA, and process-mining analytics."
+      },
+      {
+        "name": "governance_approvals",
+        "grain": "One row per functional review per request.",
+        "purpose": "Track Legal, Privacy, Security, Architecture, Procurement, and governance decisions."
+      },
+      {
+        "name": "roadmap_milestones",
+        "grain": "One row per roadmap milestone.",
+        "purpose": "Track service launch, integration maturity, automation, scaling, and external productization."
+      },
+      {
+        "name": "service_catalog",
+        "grain": "One row per reusable governance service or approved pattern.",
+        "purpose": "Track approved tools, reusable controls, reference architectures, playbooks, and pre-approved use cases."
+      }
+    ]
+  },
+  "synthetic_records": [
+    {
+      "request_id": "AGR-2026-001",
+      "request_date": "2026-10-01",
+      "business_unit": "Creative",
+      "region": "Americas",
+      "client_or_internal": "Client-Facing",
+      "client_name_synthetic": "Northstar Retail",
+      "requestor_role": "SVP, Creative Technology",
+      "use_case_name": "Generative Campaign Concepting",
+      "use_case_category": "Creative",
+      "business_problem": "Reduce concept-development cycle time while increasing creative variation.",
+      "requested_tool": "SyntheticGen Studio",
+      "approved_alternative_exists": true,
+      "approved_alternative_tool": "Enterprise Creative AI Suite",
+      "service_tier": "Tier 2",
+      "current_stage": "Prototype / Proof of Value",
+      "status": "In Progress",
+      "priority": "P2",
+      "overall_risk_tier": "Moderate",
+      "data_classification": "Client Confidential",
+      "legal_risk_score": 3,
+      "privacy_risk_score": 2,
+      "security_risk_score": 2,
+      "ip_risk_score": 4,
+      "architecture_complexity_score": 2,
+      "regulatory_risk_score": 2,
+      "vendor_risk_score": 3,
+      "business_value_score": 5,
+      "strategic_alignment_score": 5,
+      "estimated_annual_value_usd": 450000,
+      "estimated_implementation_cost_usd": 85000,
+      "estimated_roi_percent": 429,
+      "prototype_required": true,
+      "prototype_status": "Testing",
+      "prototype_success_score": 82,
+      "requirements_owner": "AI Concierge Analyst",
+      "engineering_owner": "AI Deployment Engineer",
+      "governance_owner": "AI Governance Service Lead",
+      "change_management_owner": "Change Lead",
+      "executive_sponsor": "Chief Creative Technology Officer",
+      "legal_review": "Approved with Conditions",
+      "privacy_review": "Approved",
+      "security_review": "Approved",
+      "architecture_review": "Approved",
+      "procurement_review": "Not Required",
+      "primary_blocker": "None",
+      "blocker_age_days": 0,
+      "sla_target_days": 10,
+      "days_open": 7,
+      "sla_status": "On Track",
+      "governance_decision": "Use Existing Tool",
+      "decision_date": "2026-10-05",
+      "implementation_phase": "Pilot",
+      "planned_users": 45,
+      "active_users_30d": 31,
+      "adoption_rate_percent": 68.9,
+      "training_completion_percent": 84.0,
+      "user_satisfaction_score": 4.3,
+      "hours_saved_per_month": 220,
+      "measured_value_usd": 48000,
+      "client_phase": "Client Pilot",
+      "reusability_score": 5,
+      "knowledge_asset_created": true,
+      "recommended_next_action": "Complete pilot, validate IP controls, and convert workflow into reusable client playbook."
+    },
+    {
+      "request_id": "AGR-2026-002",
+      "request_date": "2026-10-02",
+      "business_unit": "Media",
+      "region": "Americas",
+      "client_or_internal": "Internal",
+      "client_name_synthetic": null,
+      "requestor_role": "VP, Media Analytics",
+      "use_case_name": "Automated Media Performance Narrative",
+      "use_case_category": "Analytics",
+      "business_problem": "Automate recurring narrative reporting from media-performance dashboards.",
+      "requested_tool": "Enterprise Copilot",
+      "approved_alternative_exists": true,
+      "approved_alternative_tool": "Enterprise Copilot",
+      "service_tier": "Tier 1",
+      "current_stage": "Change Management and Training",
+      "status": "Approved",
+      "priority": "P3",
+      "overall_risk_tier": "Low",
+      "data_classification": "Internal",
+      "legal_risk_score": 1,
+      "privacy_risk_score": 1,
+      "security_risk_score": 1,
+      "ip_risk_score": 1,
+      "architecture_complexity_score": 1,
+      "regulatory_risk_score": 1,
+      "vendor_risk_score": 1,
+      "business_value_score": 4,
+      "strategic_alignment_score": 4,
+      "estimated_annual_value_usd": 180000,
+      "estimated_implementation_cost_usd": 20000,
+      "estimated_roi_percent": 800,
+      "prototype_required": false,
+      "prototype_status": "Not Required",
+      "prototype_success_score": 100,
+      "requirements_owner": "AI Concierge Analyst",
+      "engineering_owner": "AI Deployment Engineer",
+      "governance_owner": "AI Governance Service Lead",
+      "change_management_owner": "Change Lead",
+      "executive_sponsor": "SVP, Media Operations",
+      "legal_review": "Not Required",
+      "privacy_review": "Not Required",
+      "security_review": "Approved",
+      "architecture_review": "Approved",
+      "procurement_review": "Not Required",
+      "primary_blocker": "None",
+      "blocker_age_days": 0,
+      "sla_target_days": 3,
+      "days_open": 2,
+      "sla_status": "On Track",
+      "governance_decision": "Approved",
+      "decision_date": "2026-10-03",
+      "implementation_phase": "Limited Rollout",
+      "planned_users": 120,
+      "active_users_30d": 73,
+      "adoption_rate_percent": 60.8,
+      "training_completion_percent": 71.0,
+      "user_satisfaction_score": 4.1,
+      "hours_saved_per_month": 310,
+      "measured_value_usd": 36000,
+      "client_phase": "Internal Only",
+      "reusability_score": 4,
+      "knowledge_asset_created": true,
+      "recommended_next_action": "Increase training completion and convert workflow into a pre-approved analytics pattern."
+    },
+    {
+      "request_id": "AGR-2026-003",
+      "request_date": "2026-09-18",
+      "business_unit": "Customer Experience",
+      "region": "Americas",
+      "client_or_internal": "Client-Facing",
+      "client_name_synthetic": "Beacon Financial",
+      "requestor_role": "Managing Director, CX",
+      "use_case_name": "AI Customer Service Agent",
+      "use_case_category": "Customer Experience",
+      "business_problem": "Improve first-response time for customer service while maintaining regulated-data controls.",
+      "requested_tool": "External Agent Platform X",
+      "approved_alternative_exists": false,
+      "approved_alternative_tool": null,
+      "service_tier": "Tier 3",
+      "current_stage": "Cross-Functional Governance Review",
+      "status": "Blocked",
+      "priority": "P1",
+      "overall_risk_tier": "Critical",
+      "data_classification": "PII",
+      "legal_risk_score": 5,
+      "privacy_risk_score": 5,
+      "security_risk_score": 5,
+      "ip_risk_score": 2,
+      "architecture_complexity_score": 4,
+      "regulatory_risk_score": 5,
+      "vendor_risk_score": 4,
+      "business_value_score": 5,
+      "strategic_alignment_score": 4,
+      "estimated_annual_value_usd": 1200000,
+      "estimated_implementation_cost_usd": 350000,
+      "estimated_roi_percent": 243,
+      "prototype_required": true,
+      "prototype_status": "In Build",
+      "prototype_success_score": 55,
+      "requirements_owner": "AI Concierge Analyst",
+      "engineering_owner": "AI Deployment Engineer",
+      "governance_owner": "AI Governance Service Lead",
+      "change_management_owner": "Change Lead",
+      "executive_sponsor": "President, CX",
+      "legal_review": "Pending",
+      "privacy_review": "Approved with Conditions",
+      "security_review": "Pending",
+      "architecture_review": "Approved with Conditions",
+      "procurement_review": "Pending",
+      "primary_blocker": "Security",
+      "blocker_age_days": 8,
+      "sla_target_days": 30,
+      "days_open": 20,
+      "sla_status": "At Risk",
+      "governance_decision": "Pending",
+      "decision_date": null,
+      "implementation_phase": "Discovery",
+      "planned_users": 250,
+      "active_users_30d": 0,
+      "adoption_rate_percent": 0.0,
+      "training_completion_percent": 0.0,
+      "user_satisfaction_score": null,
+      "hours_saved_per_month": 0,
+      "measured_value_usd": 0,
+      "client_phase": "Client Discovery",
+      "reusability_score": 3,
+      "knowledge_asset_created": false,
+      "recommended_next_action": "Resolve security architecture and vendor-data retention controls before advancing prototype."
+    }
+  ],
+  "kpis": [
+    {
+      "name": "Open Request Backlog",
+      "formula": "COUNT(request_id where status not in Closed, Rejected, Implemented)",
+      "target": "< 40"
+    },
+    {
+      "name": "Median Time to First Response",
+      "formula": "MEDIAN(first_response_date - request_date)",
+      "target": "< 1 business day"
+    },
+    {
+      "name": "Median Intake-to-Decision Time",
+      "formula": "MEDIAN(decision_date - request_date)",
+      "target": "< 10 business days overall"
+    },
+    {
+      "name": "SLA Attainment",
+      "formula": "Requests completed within SLA / completed requests",
+      "target": ">= 90%"
+    },
+    {
+      "name": "Blocked Request Rate",
+      "formula": "Blocked open requests / all open requests",
+      "target": "< 15%"
+    },
+    {
+      "name": "Existing Tool Reuse Rate",
+      "formula": "Requests routed to approved existing tools / all eligible requests",
+      "target": ">= 40%"
+    },
+    {
+      "name": "Conditional or Full Approval Rate",
+      "formula": "Approved + Conditionally Approved / decided requests",
+      "target": "Trend metric, not a compliance quota"
+    },
+    {
+      "name": "Prototype Success Rate",
+      "formula": "Passed prototypes / completed prototypes",
+      "target": ">= 70%"
+    },
+    {
+      "name": "Adoption Rate",
+      "formula": "Active users 30d / planned users",
+      "target": ">= 65% after 90 days"
+    },
+    {
+      "name": "Training Completion",
+      "formula": "Trained users / required users",
+      "target": ">= 90%"
+    },
+    {
+      "name": "Measured Business Value",
+      "formula": "SUM(measured_value_usd)",
+      "target": "Increasing quarter over quarter"
+    },
+    {
+      "name": "Reusable Pattern Conversion",
+      "formula": "Requests converted to service catalog assets / completed requests",
+      "target": ">= 25%"
+    },
+    {
+      "name": "Governance Automation Rate",
+      "formula": "Requests with automated routing or pre-approved controls / all requests",
+      "target": ">= 50% at maturity"
+    },
+    {
+      "name": "Stakeholder Satisfaction",
+      "formula": "Average post-service satisfaction score",
+      "target": ">= 4.2 / 5"
+    }
+  ],
+  "dashboard_requirements": {
+    "global_filters": [
+      "Date Range",
+      "Region",
+      "Business Unit",
+      "Internal vs Client-Facing",
+      "Client",
+      "Use Case Category",
+      "Service Tier",
+      "Current Stage",
+      "Status",
+      "Priority",
+      "Overall Risk Tier",
+      "Requested Tool",
+      "Governance Decision",
+      "Executive Sponsor"
+    ],
+    "pages": [
+      {
+        "page": "01 Executive Command Center",
+        "purpose": "Single-page leadership view of service health and business value.",
+        "visuals": [
+          "KPI cards: Open Backlog, SLA Attainment, Median Decision Time, Blocked Rate, Measured Business Value, Adoption Rate",
+          "Funnel: Intake -> Triage -> Prototype -> Governance Review -> Approved -> Deployed -> Adopted",
+          "Heatmap: Business Value Score vs Overall Risk Tier",
+          "Trend: Requests Received vs Requests Closed by Week",
+          "Bar: Top Blockers by Functional Area",
+          "Table: Top 10 Executive Attention Requests"
+        ]
+      },
+      {
+        "page": "02 Service Operations",
+        "purpose": "Manage the Concierge service as a measurable queue and service desk.",
+        "visuals": [
+          "Kanban / stage pipeline by Current Stage",
+          "Aging buckets: 0-3, 4-7, 8-14, 15-30, 30+ days",
+          "SLA status by service tier",
+          "Average stage duration by process step",
+          "Blocked request table with blocker owner and blocker age",
+          "Request detail drill-through"
+        ]
+      },
+      {
+        "page": "03 Governance and Risk",
+        "purpose": "Show governance posture without treating governance as a binary approval function.",
+        "visuals": [
+          "Risk radar by Legal, Privacy, Security, IP, Architecture, Regulatory, Vendor",
+          "Matrix: Business Value vs Composite Risk",
+          "Approval status by reviewing function",
+          "High/Critical risk queue",
+          "Conditional approval controls and unresolved actions",
+          "Decision distribution: Approved, Conditional, Rejected, Existing Tool"
+        ]
+      },
+      {
+        "page": "04 Integrated Delivery",
+        "purpose": "Visualize how all disciplines contribute to a request from requirements through adoption.",
+        "visuals": [
+          "Swimlane timeline: Requirements, Engineering, DevOps, Legal, Privacy, Security, Architecture, Procurement, Change, Adoption",
+          "Dependency graph by request",
+          "Owner workload by function",
+          "Cross-functional handoff latency",
+          "Workstream completion percentage",
+          "Integration bottleneck ranking"
+        ]
+      },
+      {
+        "page": "05 Prototype and Deployment",
+        "purpose": "Track proof-of-value work and movement from prototype to production.",
+        "visuals": [
+          "Prototype pipeline by status",
+          "Prototype Success Score distribution",
+          "Prototype success vs business-value score",
+          "Deployment phase funnel",
+          "Engineering complexity vs cycle time",
+          "Approved alternative reuse opportunities"
+        ]
+      },
+      {
+        "page": "06 Adoption and Business Value",
+        "purpose": "Prove that governance enables adoption and measurable outcomes.",
+        "visuals": [
+          "Adoption Rate by business unit",
+          "Training Completion vs Adoption Rate",
+          "User Satisfaction trend",
+          "Hours Saved per Month",
+          "Estimated vs Measured Value",
+          "ROI by use case category",
+          "Top scalable use cases"
+        ]
+      },
+      {
+        "page": "07 Service Strategy and Roadmap",
+        "purpose": "Track the 30/60/90-day build plan and longer-term productization.",
+        "visuals": [
+          "Roadmap timeline by milestone and workstream",
+          "Milestone RAG status",
+          "Service maturity score",
+          "Internal adoption by business unit",
+          "Reusable Service Catalog growth",
+          "Client-facing pilot pipeline",
+          "Automation and pre-approval coverage"
+        ]
+      }
+    ],
+    "drilldowns": [
+      "Executive KPI -> filtered request queue",
+      "Business Unit -> use cases -> request detail",
+      "Risk Tier -> functional risk scores -> controls",
+      "Blocker -> blocker owner -> affected requests",
+      "Roadmap milestone -> dependent capabilities -> underlying requests",
+      "Client -> active pilots -> measured value -> reusable offering"
+    ]
+  },
+  "roadmap": {
+    "phases": [
+      {
+        "phase": "0-30 Days",
+        "theme": "Launch and Baseline",
+        "milestones": [
+          "Define Concierge service charter and service catalog",
+          "Standardize intake and discovery questionnaire",
+          "Establish master request tracker",
+          "Define risk tiers and routing rules",
+          "Map Legal, Privacy, Security, Architecture, Procurement, Engineering, and Change stakeholders",
+          "Establish baseline SLAs and weekly operating cadence",
+          "Stand up executive dashboard MVP"
+        ]
+      },
+      {
+        "phase": "31-60 Days",
+        "theme": "Integrate and Stabilize",
+        "milestones": [
+          "Integrate request workflow with enterprise ticketing / workflow tooling",
+          "Create reusable review templates and control libraries",
+          "Launch prototype / proof-of-value workflow",
+          "Implement blocker and escalation management",
+          "Introduce adoption, training, and business-value measurement",
+          "Identify first pre-approved tool and use-case patterns"
+        ]
+      },
+      {
+        "phase": "61-90 Days",
+        "theme": "Scale and Operationalize",
+        "milestones": [
+          "Publish service roadmap and maturity model",
+          "Automate low-risk request routing",
+          "Launch knowledge base of approved tools, controls, and reusable patterns",
+          "Establish business-unit scorecards",
+          "Convert successful internal patterns into repeatable offerings",
+          "Select first client-facing governance-as-a-service pilot"
+        ]
+      },
+      {
+        "phase": "3-6 Months",
+        "theme": "Productize",
+        "milestones": [
+          "Expand service across priority Dentsu business units",
+          "Create packaged client discovery workshops",
+          "Build reusable governance assessment accelerator",
+          "Define client-facing service tiers and commercial model",
+          "Establish quarterly AI governance portfolio review"
+        ]
+      },
+      {
+        "phase": "6-12 Months",
+        "theme": "Governance as a Scalable Platform",
+        "milestones": [
+          "Automate repeatable governance controls",
+          "Integrate policy, ticketing, model/vendor inventory, and deployment telemetry",
+          "Benchmark governance throughput and business value across regions",
+          "Scale client-facing AI Governance-as-a-Service offering",
+          "Continuously update service catalog based on emerging tools, policies, and regulations"
+        ]
+      }
+    ]
+  },
+  "service_strategy": {
+    "internal_value_proposition": "Give Dentsu teams one accountable path from AI idea to responsible production use, reducing governance friction while increasing reuse, adoption, and measurable business value.",
+    "external_value_proposition": "Package Dentsu's internal AI governance, prototyping, deployment, and adoption capabilities into a repeatable client service that helps clients move from AI experimentation to controlled enterprise-scale adoption.",
+    "internal_service_components": [
+      "AI use-case discovery workshops",
+      "Tool and approved-alternative assessment",
+      "Risk triage and governance orchestration",
+      "Prototype / proof-of-value support",
+      "Deployment engineering",
+      "Change management and enablement",
+      "Adoption and ROI measurement",
+      "Reusable governance knowledge base"
+    ],
+    "external_service_components": [
+      "AI governance maturity assessment",
+      "Client use-case portfolio assessment",
+      "Governance operating-model design",
+      "Tool/vendor assessment",
+      "Prototype accelerator",
+      "Deployment governance",
+      "AI adoption and change program",
+      "Executive governance dashboard and KPI framework"
+    ]
+  },
+  "design_principles": [
+    "Governance should provide a path forward, not merely an approval or rejection.",
+    "Start with the business problem before evaluating the requested technology.",
+    "Apply governance proportionate to risk.",
+    "Prefer approved and reusable enterprise capabilities where they satisfy the use case.",
+    "Treat prototype evidence as part of governance and business-value validation.",
+    "Measure adoption and business value after approval, not only governance throughput.",
+    "Convert repeated decisions into reusable patterns, controls, and service catalog assets.",
+    "Maintain human accountability for high-impact decisions."
+  ]
+}
