@@ -1,0 +1,2 @@
+# Independent AI case-study archive
+Private, historical ChatGPT artifacts from interview projects. The vendor lab is an interactive HTML dashboard with 15 synthetic vendor scores, methodology and slides. The AI governance command center is a JSON design specification, not a running app. The clinical-AI artifact is a workflow presentation, not a deployment. No endorsement, actual vendor terms, observed ROI, client or employer deployment implied. Review rights and confidentiality before making public; keep current-employer material out of future additions.
