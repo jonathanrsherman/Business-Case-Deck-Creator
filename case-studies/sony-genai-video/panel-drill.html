@@ -1,0 +1,249 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sony Panel Drill</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* One card at a time, centred; filter chips above, reveal below. */
+:root{
+  --bg:#f4f2f0; --surface:#ffffff; --ink:#17140f; --muted:#6d6660; --line:#ddd7d1;
+  --accent:#d32f2b; --hard:#b3261e; --scen:#1f6f6b; --soft:#7a5a12;
+  --display:'Jost',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#16140f; --surface:#211e19; --ink:#f3efe9; --muted:#a39a90; --line:#35312a;
+  --accent:#ff6a5e; --hard:#ff7d72; --scen:#5fcfc7; --soft:#e0b25c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16140f; --surface:#211e19; --ink:#f3efe9; --muted:#a39a90; --line:#35312a;
+  --accent:#ff6a5e; --hard:#ff7d72; --scen:#5fcfc7; --soft:#e0b25c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);margin:0}
+.wrap{max-width:780px;margin:0 auto;padding-block:20px;padding-left:16px;padding-right:16px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:14px}
+h1{font-family:var(--display);font-weight:600;font-size:1.3rem;margin:0;letter-spacing:-.01em}
+.when{color:var(--muted);font-size:.8rem}
+.count{margin-left:auto;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chip{font-family:var(--display);font-size:.74rem;letter-spacing:.04em;padding:5px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:22px;min-height:280px;
+  display:flex;flex-direction:column;gap:14px}
+.who{font-family:var(--display);font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:0}
+.who b{font-weight:600}
+.q{font-family:var(--display);font-size:1.3rem;font-weight:500;line-height:1.32;margin:0;text-wrap:balance}
+.rev{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:11px}
+.lab{font-family:var(--display);font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;margin:0 0 3px}
+.lab.t{color:var(--hard)} .lab.l{color:var(--accent)}
+.rev p.body{margin:0;font-size:.95rem;line-height:1.55}
+.hint{margin:auto 0 0;font-size:.8rem;color:var(--muted)}
+.bar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+button{font-family:var(--body);font-size:.84rem;padding:8px 15px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);border-radius:3px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.dot.hard{background:var(--hard)} .dot.scenario{background:var(--scen)} .dot.soft{background:var(--soft)}
+@media(max-width:430px){.q{font-size:1.12rem}.card{padding:17px}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Panel drill</h1>
+    <span class="when">Sony Music &middot; final round</span>
+    <span class="count" id="count"></span>
+  </header>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="card">
+    <p class="who" id="who"></p>
+    <p class="q" id="q"></p>
+    <div class="rev" id="rev" hidden>
+      <div><p class="lab t">The trap</p><p class="body" id="trap"></p></div>
+      <div><p class="lab l">The line</p><p class="body" id="line"></p></div>
+    </div>
+    <p class="hint" id="hint">Answer it out loud first. Space reveals, arrows move.</p>
+  </div>
+
+  <div class="bar">
+    <button class="primary" id="reveal">Reveal</button>
+    <button id="prev">&larr;</button>
+    <button id="next">&rarr;</button>
+    <button id="shuffle">Shuffle</button>
+  </div>
+</div>
+
+<script>
+const Q = [
+ {k:'hard',who:'Creative executive',q:"Firefly doesn't make the best video and my people know it. They'll compare it to Runway and go back to the tools on their own laptops. Why didn't you just recommend Runway?",
+  trap:"Defending Adobe on creative quality. You lose, because the premise is true.",
+  line:"I wouldn't ask creative teams to accept worse work in exchange for governance. Quality is a condition of adoption, which is why Runway is in the pilot rather than eliminated by desk research. Adobe starts ahead on the combined system, not on any single clip. Identical briefs, blind review where we can, artist approval and repeat use decide it. If Runway makes materially better approved work and clears the rights gates, the recommendation changes. A sanctioned tool nobody wants doesn't solve shadow AI."},
+
+ {k:'hard',who:'President, Digital Business',q:"You want roughly $1.4M in the first year to make videos we already make. What is actually broken here?",
+  trap:"Leading with cost savings. He hasn't complained about the cost.",
+  line:"Nothing is broken in the sense that work doesn't ship. The problem is that each release needs about twelve short-form variants, each costs around $1,800 and takes fourteen days, so teams make what the budget allows rather than what the channels want. The gap is already being filled with consumer tools, sometimes with unreleased audio. The pilot buys evidence on both at once: whether we can make more at lower cost, and whether we can pull existing experimentation inside governance."},
+
+ {k:'hard',who:'Finance',q:"Three-year net of $27.4M against $13M of annual external spend. Walk me through how that is possible.",
+  trap:"Hand-waving, or conceding the number is soft. It reconciles exactly.",
+  line:"Scope isn't flat. Year one is 600 releases across three label groups, year three is 1,200 as it reaches global frontline and catalog. AI-assisted assets go 2,520 to 9,360, each displacing an $1,800 external asset at $550 all-in. That's $3.1M of avoided cost in year one and $11.7M in year three. The rest is three separate levers: speed, variant uplift, catalog activation. They're listed separately on purpose. Every one of those four assumptions is mine, not Sony's, and Finance replaces them before any approval."},
+
+ {k:'hard',who:'Business Affairs',q:"Adobe publishes an indemnity. Have you read what it excludes?",
+  trap:"Treating published indemnity as the answer. It's conditional and it's narrow.",
+  line:"Indemnity reduces exposure, it doesn't remove it, and Adobe's applies to Adobe's own model. The moment a team reaches a partner model inside Firefly Boards, Marey or Veo or Runway, they're under that vendor's terms, not Adobe's. That's a specific question for the charter, not something I'd assume. It's one reason the charter runs six weeks before the pilot starts and why version pinning is in scope."},
+
+ {k:'hard',who:'Steering committee',q:"Sony is an investor in Stability AI. You scored it 62.8 and cut it. Want to explain that one?",
+  trap:"Softening the score, or sounding pleased with yourself for being tough.",
+  line:"Same intake template, same two scorers, one evidence line per score. The video product is a generation behind for this use case and that's what the score reflects. The investment is a reason to keep the relationship close and revisit the moment a licensed video model ships, which is exactly what the revisit column says. If I'd moved it up because of the cap table, nothing else on that scorecard would be worth reading."},
+
+ {k:'hard',who:'Head of Emerging Technology',q:"Your earlier working file had fifteen vendors, ten criteria, and different numbers. Which one is real?",
+  trap:"Trying to reconcile two incompatible tables live.",
+  line:"The broad file was the discovery scan. I then narrowed to direct candidates, applied four knockout gates, consolidated twenty criteria into five executive pillars and rescored. The deck is the decision-stage scorecard. I should have versioned and labelled those artifacts more clearly, and I'd fix that before anything went near procurement."},
+
+ {k:'hard',who:'Technology',q:"Your headline number is 135,000 deepfake tracks. Those are songs. What does a video tool have to do with it?",
+  trap:"Blurring audio and video and hoping nobody notices. Someone will.",
+  line:"Fair. That figure is evidence of velocity, not a video statistic, and I should say so when I use it. The video-specific exposure is different: a sanctioned internal tool that can render an artist's face creates the same category of risk inside the building. That's why likeness sits behind a consent gate and why provenance is captured on every asset. If you want video deepfakes sized specifically, that's a gap I'd close in the charter."},
+
+ {k:'hard',who:'Head of Emerging Technology',q:"Why does this need a director? My central AI team could run a tool evaluation.",
+  trap:"Defending your own headcount. Answer the org question instead.",
+  line:"The central team can absolutely run the tool. The part that needs someone dedicated is everything around it: a consent template managers will actually sign, three label groups volunteering rather than being assigned, Legal and Business Affairs answering model-specific terms on a clock, and somebody with the standing to call a stop when the evidence says stop. That's a cross-functional job, not a tooling one."},
+
+ {k:'hard',who:'Label executive',q:"You've never worked inside a major label.",
+  trap:"Overclaiming adjacency. You haven't, and they know it.",
+  line:"That's right. I've worked the distribution side at The Orchard, rights and royalties at SoundExchange, and I run my own label, so I know how an asset gets cleared, delivered and paid on. What I haven't done is sit in a frontline marketing meeting at Sony and feel the release calendar. That's the first thing I'd fix, and it's most of what the first six weeks are for."},
+
+ {k:'hard',who:'Product',q:"Why a platform first? Veo is cheaper per second through the API.",
+  trap:"Answering on unit cost. That's not the constraint.",
+  line:"Generation cost isn't the bottleneck, approval and adoption are. An API doesn't change how a creative director briefs, how an artist signs off, or how a rights record gets attached. The platform proves workflow fit without engineering. APIs matter once we know which workflow is worth scaling, which is the month five to eight decision."},
+
+ {k:'hard',who:'Steering committee',q:"Why not just buy Adobe for everyone now and skip the pilot?",
+  trap:"Agreeing because it sounds decisive.",
+  line:"Then you've bought seats without knowing whether artists approve the output, what an approved asset actually costs here, or whether managers will sign the consent template. You'd also have no evidence at the renewal table. The pilot is small relative to what it de-risks, and it produces the numbers that make the enterprise negotiation a real one."},
+
+ {k:'hard',who:'Head of Emerging Technology',q:"What's the weakest part of your own recommendation?",
+  trap:"A fake weakness. Name the real one.",
+  line:"Firefly's own model isn't the frontier on hero shots, and I'm asking creative teams to live with that on the bet that governance plus access to partner models inside one contract is worth more. That's a bet, not a finding. It's the single thing the pilot is best designed to disprove, and Runway is in the room specifically so that disproving it costs us ninety days instead of a year."},
+
+ {k:'hard',who:'Legal',q:"If an artist sues over a generated asset, what do you hand me?",
+  trap:"Describing good intentions rather than a record.",
+  line:"One record per asset: the prompt and parameters, the input assets, the model and version, who made it and who approved it, the campaign and destination, the consent and rights profile with territory and usage window, provenance status, and the revocation and retention state. If I can't produce that from one place, the workflow wasn't ready to ship and I'd rather find that out on ten campaigns than four hundred."},
+
+ {k:'scenario',who:'Live scenario',q:"An artist's manager calls. There's an AI-generated video of their artist live on a Sony channel and they say they never approved it. Walk me through your next forty-eight hours.",
+  trap:"Starting with investigation. Start with the artist.",
+  line:"Hour one, the asset comes down and the workflow that produced it is paused, not just that asset. Then I pull the asset record: inputs, model, approver, consent profile. The manager gets a call from a person, not an email, with what we know and what we don't. Business Affairs and Legal get it the same day because territory and likeness drive what we owe. Within forty-eight hours the artist's team gets the record and the specific control that failed. Then the fix goes back into the charter, and if it's a control that can't be fixed in the pilot's lifetime, that's a stop condition, not a lesson learned."},
+
+ {k:'scenario',who:'Live scenario',q:"You're at day 45. Runway ships a model that is obviously better than anything Firefly produces. What do you do?",
+  trap:"Switching on the demo, or defending the plan to the end of the ninety days.",
+  line:"Nothing on the strength of a launch video. Runway is already in the pilot, so I put the new model on the same briefs that are already running and get artist-approved output, not reel output. In parallel Legal looks at whether the terms moved, because better output under unacceptable indemnity doesn't change anything. If it wins on approved quality and clears the gates, I bring the switch to this committee at the scale decision with the evidence attached. The pilot is designed so that this is a normal outcome, not a crisis."},
+
+ {k:'scenario',who:'Live scenario',q:"Legal comes back and rejects all four finalists. Now what?",
+  trap:"Looking for a way around Legal.",
+  line:"Then the answer for now is no, and that's governance working. I'd narrow before I'd abandon: ask whether editing and transformation of already-cleared Sony assets clears, because that's a much smaller rights surface than generation from a prompt. If even that fails, I report back that the market isn't buyable on Sony's terms yet, name the specific clause that blocks it, and we revisit when a vendor moves. What I wouldn't do is find a workaround, because the whole point is to stop unsanctioned use."},
+
+ {k:'scenario',who:'Live scenario',q:"Day 60. Adoption is 8% against a 25% target. Diagnose it for me.",
+  trap:"Jumping to a fix before naming the cause.",
+  line:"I'd separate four causes, because they have different fixes. Quality, meaning creatives tried it and didn't like the output. Workflow, meaning it doesn't fit how a campaign actually runs. Rights friction, meaning the consent step is too slow. Or sponsorship, meaning nobody senior asked for it. Repeat use tells me which: people who tried it once and left is a quality or workflow problem, people who never tried is sponsorship. Quality and workflow I can act on inside the pilot. If it's quality and Runway isn't better either, I'd rather report that honestly at day 90 than extend to find a better number."},
+
+ {k:'scenario',who:'Live scenario',q:"A label GM wants to skip the consent step for a time-sensitive campaign. They've got you on the phone.",
+  trap:"Negotiating. The answer is no, and the skill is in what comes after.",
+  line:"No, and here's what I can do instead. Consent is a gate, so skipping it isn't mine to authorize and it isn't theirs. What I can do is get Business Affairs on it the same day with a scoped approval for that campaign and that territory, because most of the delay is queueing, not disagreement. If the artist says no, the campaign runs without AI-assisted assets and we've learned something real about fit. If this keeps happening, that's a signal the consent process is too slow, and I'd rather fix the process than make exceptions to it."},
+
+ {k:'scenario',who:'Live scenario',q:"Mid-pilot, Adobe changes its terms to allow training on customer inputs. You find out from a changelog.",
+  trap:"Treating it as a contract question to escalate later.",
+  line:"Inputs stop going in that day, which is why version pinning and training-on-input restrictions are charter items rather than nice-to-haves. Then it's a straight gate test: if the contracted terms we signed still hold, we're protected and I'd want that confirmed in writing. If they don't, Adobe has failed G1 mid-pilot and the recommendation changes to the challenger. And I'd note that finding out from a changelog is itself a vendor transparency failure that belongs in the re-score."},
+
+ {k:'scenario',who:'Live scenario',q:"An artist publicly criticizes Sony for using AI video. You're in the room an hour later.",
+  trap:"Treating it as communications. It's a product signal.",
+  line:"First, facts: was any of their material involved, and can I prove it either way from the asset records within the hour. If we got something wrong, we say so plainly and fix it. If we didn't, we still don't argue publicly with an artist. Either way it's evidence, not noise. Legal permission doesn't buy cultural credibility, and if artists broadly feel this way then the honest finding is that the use case is ahead of where the roster is, and I'd narrow it."},
+
+ {k:'scenario',who:'Live scenario',q:"Two of your three label groups drop out in week three. What does that tell you?",
+  trap:"Replacing them and carrying on.",
+  line:"I'd want to know whether they left because of workload, scepticism, or an artist saying no, because only the first is a scheduling problem. Volunteers leaving is the cheapest signal I'll get all year. I'd rather run a smaller, honest pilot with one committed group than backfill with assigned teams, because assigned teams give you compliance data, not adoption data."},
+
+ {k:'soft',who:'Head of Emerging Technology',q:"Tell me about yourself.",
+  trap:"A chronological career walk. Ninety seconds, three beats, done.",
+  line:"I've spent my career between emerging technology and the people expected to use it, and in music on both sides of this particular decision. Rights and royalties at SoundExchange, distribution at The Orchard, my own label, so I know how an asset gets cleared and paid on. Then enterprise AI adoption and governance, at the World Economic Forum and with public sector customers. This role sits exactly on that seam, which is why it's the one I want."},
+
+ {k:'soft',who:'Head of Emerging Technology',q:"Why Sony, and why now?",
+  trap:"Flattery, or reciting their press releases back at them.",
+  line:"Because Sony has already taken a public position: the opt-out declaration, joining ARIAM, supporting the NO FAKES Act. That's a company saying artist consent and licensing are non-negotiable. Most places doing generative video don't have to hold both the innovation and the obligation at once. Doing this where the constraint is real is more interesting to me than doing it where it isn't."},
+
+ {k:'soft',who:'Steering committee',q:"Tell me about a time you changed your mind on something you'd already recommended.",
+  trap:"A change of mind with no cost attached to it.",
+  line:"Have a real one ready with three parts: what you advocated, the specific evidence that moved you, and what it cost you to reverse. The case-study version is live too: I opened this work assuming the best model wins and the data moved me to a governance-led answer with a creative challenger attached, because a tool nobody is allowed to use scores zero."},
+
+ {k:'soft',who:'Legal',q:"How do you work with a legal team that's slowing you down?",
+  trap:"Any framing where Legal is an obstacle.",
+  line:"I try to arrive with the question already specified, because most legal delay is ambiguity rather than disagreement. Here that means named gates, a written consent template, and model-specific terms listed by model instead of asking whether generative video is okay. And I'd rather Legal say no in week two than in month nine. In this plan Legal answers before the pilot starts, not after."},
+
+ {k:'soft',who:'Head of Emerging Technology',q:"What do you do in week one?",
+  trap:"Reciting the roadmap at them.",
+  line:"Listen, mostly. Find out where uneven adoption is actually hurting, which teams have already built something on their own, and what Legal and Business Affairs have already decided so I'm not reopening settled questions. The charter is week six, and it should be written out of what I learn in the first two, not out of what I brought with me."},
+
+ {k:'soft',who:'Label marketing',q:"What do you say to a creative director who thinks this devalues their craft?",
+  trap:"Arguing. They're partly right and they know the work better than you.",
+  line:"That the premium work stays human-led, and that's not a concession, it's the design. What's in scope is the twelfth territory cut and the vertical variant, which today either gets made under time pressure or doesn't get made at all. If this ends up producing hero videos, something has gone wrong with the scope. And if creative directors tell me the output isn't good enough, that's the most useful evidence the pilot produces."},
+
+ {k:'soft',who:'Steering committee',q:"What are you most worried about here?",
+  trap:"A safe answer. Say the real one.",
+  line:"That we build governance good enough to satisfy Legal and too slow for anyone to use, and shadow adoption carries on underneath it with better tools and no record. That failure looks like success on a dashboard for about two quarters. It's why weekly active users against seats is a measure and why I'd treat a slow consent step as a product defect rather than a compliance win."},
+
+ {k:'soft',who:'President, Digital Business',q:"A year from now, what tells you this worked?",
+  trap:"Listing metrics. Lead with the one that isn't a number.",
+  line:"Artists and their managers asking for it rather than being asked. Underneath that: cost per artist-approved asset down from $1,800 toward $600, brief to approved cut from fourteen days to three, repeat use holding rather than spiking, and zero material rights incidents. If the money is there and artists still don't want it, I'd call that a failure."},
+
+ {k:'soft',who:'Head of Emerging Technology',q:"This role has very little direct authority. How do you lead without it?",
+  trap:"Talking about influence in the abstract.",
+  line:"By making the thing I control genuinely useful: the evidence. If the scorecard is honest, the asset records are complete and the stop conditions are written down in advance, then the decisions mostly make themselves and I don't have to win arguments. The other half is champions who don't report to me, in Legal, in Business Affairs and in label marketing, which is why the charter names them before the pilot rather than after."},
+
+ {k:'soft',who:'Anyone',q:"What questions do you have for us?",
+  trap:"Logistics, or nothing.",
+  line:"Where has uneven AI adoption cost the most so far, in money or in risk? How do Emerging Technology, Business Affairs, Product and the individual labels divide ownership when a vendor decision has to be made? And what would make you and the president say a year from now that this hire was clearly the right one?"}
+];
+
+const KINDS = [['all','Everything'],['hard','Hard'],['scenario','Scenario'],['soft','Soft']];
+let filter = 'all', order = Q.map((_,i)=>i), pos = 0, shown = false;
+const $ = id => document.getElementById(id);
+const view = () => order.filter(i => filter === 'all' || Q[i].k === filter);
+
+function chips(){
+  $('chips').innerHTML = KINDS.map(([k,label]) => {
+    const n = k === 'all' ? Q.length : Q.filter(x => x.k === k).length;
+    return `<button class="chip${filter===k?' on':''}" data-k="${k}">${label} ${n}</button>`;
+  }).join('');
+  $('chips').querySelectorAll('.chip').forEach(b =>
+    b.onclick = () => { filter = b.dataset.k; pos = 0; shown = false; chips(); render(); });
+}
+function render(){
+  const v = view();
+  if(!v.length) return;
+  if(pos >= v.length) pos = 0;
+  const c = Q[v[pos]];
+  $('who').innerHTML = `<span class="dot ${c.k}"></span><b>${c.who}</b>`;
+  $('q').textContent = c.q;
+  $('trap').textContent = c.trap;
+  $('line').textContent = c.line;
+  $('rev').hidden = !shown;
+  $('hint').textContent = shown ? 'Now say it again, shorter.'
+    : 'Answer it out loud first. Space reveals, arrows move.';
+  $('reveal').textContent = shown ? 'Hide' : 'Reveal';
+  $('count').textContent = `${pos+1} / ${v.length}`;
+}
+const step = d => { const v = view(); pos = (pos + d + v.length) % v.length; shown = false; render(); };
+$('reveal').onclick = () => { shown = !shown; render(); };
+$('next').onclick = () => step(1);
+$('prev').onclick = () => step(-1);
+$('shuffle').onclick = () => {
+  for(let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [order[i],order[j]] = [order[j],order[i]]; }
+  pos = 0; shown = false; render();
+};
+addEventListener('keydown', e => {
+  if(e.key === ' '){ e.preventDefault(); $('reveal').click(); }
+  else if(e.key === 'ArrowRight') step(1);
+  else if(e.key === 'ArrowLeft') step(-1);
+});
+chips(); render();
+</script>
+
+</body></html>
